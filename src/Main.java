@@ -1,26 +1,27 @@
 /**
  * Clase Main
- * Programa principal de la Calculadora de Impuestos.
- * Crea conceptos (productos y servicios) con distintas tasas de IVA
- * y prueba sus métodos.
- *
+ * Programa principal de la Calculadora de Impuestos con herencia.
+ * Crea objetos de las clases derivadas y verifica el funcionamiento
+ * tanto de sus metodos propios como de los heredados de la clase base.
  * Autor: Susan Irene Pereyra Reyna
  */
 public class Main {
 
     public static void main(String[] args) {
 
-        // Instanciación: crear objetos de la clase Concepto
-        Concepto celular = new Concepto("Celular", "Producto", 5000, 16);
-        Concepto consultoria = new Concepto("Consultoría contable", "Servicio", 3000, 16);
+        // Instanciacion de objetos de las clases derivadas
+        Producto celular = new Producto("Celular", 5000, 16, 2);
+        ServicioProfesional consultoria = new ServicioProfesional("Consultoría contable", 10000, 16, 10);
 
-        // Prueba de métodos: mostrar la información de cada concepto
         System.out.println("=== CALCULADORA DE IMPUESTOS ===");
+
+        // Invocación del método sobrescrito en cada clase derivada
         celular.mostrarInformacion();
         consultoria.mostrarInformacion();
 
-
-        // Prueba de un metodo por separado
-        System.out.println("El IVA de la consultoría es: $" + consultoria.calcularIva());
+        // Verificacion de la herencia: calcularIva() no está definido en las
+        // clases derivadas, sino que lo heredan de la clase base Concepto
+        System.out.println("IVA del celular (heredado): $" + celular.calcularIva());
+        System.out.println("IVA de la consultoría (heredado): $" + consultoria.calcularIva());
     }
 }

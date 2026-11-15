@@ -1,19 +1,24 @@
 /**
- * Clase Concepto
- * Representa un concepto que declara impuestos: puede ser un producto o un servicio.
- * Permite calcular un impuesto, como el IVA y el importe final del concepto.
+ * Clase Concepto (clase base)
+ * Constituye la clase base del sistema, ya que reúne los atributos y
+ * comportamientos comunes a todo concepto que causa impuestos: descripcion,
+ * precio, tasa de IVA y el cálculo del IVA trasladado.
+ * De ella derivan las clases Producto y ServicioProfesional.
  * Autor: Susan Irene Pereyra Reyna
  */
 public class Concepto {
 
     // ===== Atributos =====
-    private final String descripcion;
-    private final String tipo;       // "Producto" o "Servicio"
-    private final double precio;     // precio sin IVA
-    private final double tasaIva;    // tasa en porcentaje: 16, 8 o 0
+    // Se declaran como protected para que las clases derivadas
+    // puedan acceder a ellos directamente
+    protected String descripcion;
+    protected String tipo;       // "Producto" o "Servicio"
+    protected double precio;     // precio sin IVA
+    protected double tasaIva;    // tasa en porcentaje: 16, 8 o 0
 
     // ===== Constructor =====
-    // Asigna los datos iniciales del concepto al crearlo con "new"
+    // Asigna los datos iniciales del concepto.
+    // Las clases derivadas lo invocan mediante super(...)
     public Concepto(String descripcion, String tipo, double precio, double tasaIva) {
         this.descripcion = descripcion;
         this.tipo = tipo;
@@ -21,22 +26,24 @@ public class Concepto {
         this.tasaIva = tasaIva;
     }
 
-    // ===== Métodos =====
-    // Calcula y regresa el monto de IVA del concepto
+    // ===== Métodos heredados por las clases derivadas =====
+
+    // Determina el IVA trasladado, el cual se suma al precio
     public double calcularIva() {
         return precio * tasaIva / 100;
     }
-    // Calcula y regresa el importe final (precio + IVA)
+
+    // Determina el total con IVA a partir del precio y el IVA trasladado
     public double calcularTotal() {
         return precio + calcularIva();
     }
-    // Muestra en consola la información del concepto y sus cálculos
+
+    // Presenta la información común a cualquier concepto.
+    // Las clases derivadas sobrescriben este metodo para incorporar sus propios datos
     public void mostrarInformacion() {
         System.out.println(tipo + ": " + descripcion);
         System.out.println("Precio sin IVA: $" + precio);
-        System.out.println("Tasa de IVA: " + tasaIva + "%");
-        System.out.println("IVA: $" + calcularIva());
-        System.out.println("Importe final: $" + calcularTotal());
-        System.out.println("---------------------------");
+        System.out.println("IVA trasladado: $" + calcularIva());
+        System.out.println("Total con IVA: $" + calcularTotal());
     }
 }
