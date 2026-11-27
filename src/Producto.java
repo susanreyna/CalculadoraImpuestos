@@ -31,6 +31,6 @@ public class Producto extends Concepto {
         super.mostrarInformacion();
         System.out.println("Cantidad: " + cantidad);
         System.out.println("Importe total: $" + calcularImporteTotal());
-        System.out.println("---------------------------");
+        System.out.println("------");
     }
 }

@@ -15,7 +15,7 @@ public class Main {
 
         System.out.println("=== CALCULADORA DE IMPUESTOS ===");
 
-        // Invocación del método sobrescrito en cada clase derivada
+        // Invocación del metodo sobrescrito en cada clase derivada
         celular.mostrarInformacion();
         consultoria.mostrarInformacion();
 
